@@ -1,6 +1,6 @@
 # LlamaPal Privacy Policy
 
-**Effective date:** 2026-04-20
+**Effective date:** 2026-10-10
 
 LlamaPal is an Android app for running open-source language models locally on your device. This policy explains what data is involved and what never leaves your phone.
 
@@ -10,6 +10,7 @@ LlamaPal is an Android app for running open-source language models locally on yo
 - **Model inference.** All AI responses are generated on-device using llama.cpp. No prompt, completion, or chat content is ever sent to a server — yours, ours, or anyone else's.
 - **Characters and roleplay.** Any custom characters you create, presets you pick, and roleplay sessions live only in your device's local storage.
 - **Your models.** Downloaded model files are saved to your device and never uploaded anywhere.
+- **Voice.** If you use voice input or voice chat, your speech is turned into text on your device by an open-source speech-recognition model, and spoken replies are generated on your device by an open-source text-to-speech model. Both models are downloaded to your phone at your request. Audio is processed in memory only — it is never saved and never sent anywhere. Transcripts of voice chats are stored in your local chat history, just like typed messages.
 
 ## What we do collect
 
@@ -17,7 +18,7 @@ LlamaPal uses Firebase and Google AdMob for operational and monetization purpose
 
 - **Firebase Crashlytics** — crash reports with stack traces, device model, OS version, and app version. Used to fix bugs. Crashlytics automatically excludes personal content like your chat messages.
 - **Firebase Analytics** — anonymous app usage events (screens viewed, features tapped, session length). Used to understand which features are used. No chat content is logged.
-- **Firebase Remote Config** — one-way: we fetch configuration (e.g. feature flags, model catalog URL). No user data is sent.
+- **Firebase Remote Config and Firestore** — one-way: we fetch configuration (e.g. feature flags) and the model catalog. No user data is sent.
 - **Google AdMob** — if you are a free user, the Google Mobile Ads SDK may collect your advertising ID and basic device info (model, language, coarse location derived from IP) to serve relevant ads. You can reset or opt out of personalized ads in your Android settings under "Google → Ads".
 - **Google Play Billing + purchase validation** — if you subscribe to LlamaPal Pro, Google Play processes the payment and issues a purchase token. We send this token to our server-side Cloud Function (hosted on Google Cloud) to verify the subscription is active. We never see your card details or billing address — those stay with Google Play.
 
@@ -32,12 +33,12 @@ LlamaPal uses Firebase and Google AdMob for operational and monetization purpose
 
 - **Internet** — for downloading models, fetching the model catalog, Firebase, and ads.
 - **Foreground Service** — to keep the model loaded while you chat, even if the screen is off.
-- **Record Audio** — only if you use speech-to-text. Audio is processed by Android's built-in Speech Recognition service (provided by Google). Google handles this audio per their own privacy policy; LlamaPal does not store, transmit, or log the audio itself. Voice input is entirely optional — typing works everywhere.
+- **Record Audio** — only while you use voice input or a voice chat. Audio is transcribed on your device by a speech-recognition model (sherpa-onnx) that LlamaPal downloads at your request. It is not sent to Google, to us, or to anyone else, and it is not stored. The microphone is released as soon as you leave the voice screen or the app goes to the background. Voice is entirely optional — typing works everywhere.
 - **Post Notifications** — for download progress notifications.
 
 ## Data retention
 
-Chat data and downloaded models stay on your device until you delete them (Settings → Clear All Chats, or Settings → Storage → delete model). Uninstalling LlamaPal removes all local data. Analytics and crash data in Firebase are retained per Google's default retention policy and are not associated with any personal identifier we control.
+Chat data, voice-chat transcripts, and downloaded models (including speech models) stay on your device until you delete them (Settings → Clear All Chats, or the Model Hub → delete model). Uninstalling LlamaPal removes all local data. Analytics and crash data in Firebase are retained per Google's default retention policy and are not associated with any personal identifier we control.
 
 ## Data deletion
 
